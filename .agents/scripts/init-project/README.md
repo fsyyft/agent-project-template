@@ -1,0 +1,16 @@
+# 项目初始化入口
+
+从仓库根目录按操作系统运行对应命令。三个入口也可以从其他目录调用，脚本会根据自身位置找到仓库根。
+
+| 系统 | 运行命令 |
+| --- | --- |
+| macOS | `bash .agents/scripts/init-project/init-macos.sh` |
+| Linux | `bash .agents/scripts/init-project/init-linux.sh` |
+| Windows PowerShell | `powershell.exe -NoProfile -File .agents/scripts/init-project/init-windows.ps1` |
+| Windows（PowerShell 7） | `pwsh -NoProfile -File .agents/scripts/init-project/init-windows.ps1` |
+
+三个入口都会在项目根缺少 `.venv` 时先创建它。首次运行需有 Python 3 和标准库 `venv` 模块。macOS 和 Linux 从 `PATH` 查找 `python3`，Windows 优先查找 `py.exe`，也支持 `python.exe` 或 `python3.exe`。已有的可用 `.venv` 会直接复用。如果当前环境残缺或来自另一种操作系统，脚本会报错并保留该目录。
+
+当根目录的 `requirements.txt` 非空时，入口通过项目虚拟环境安装清单中的依赖。随后以仓库根为工作目录，使用 `.venv/bin/python`（macOS 和 Linux）或 `.venv/Scripts/python.exe`（Windows）直接运行 [initialize.py](initialize.py)。该文件是三平台共用的业务入口，目前只有占位说明。macOS 与 Linux 的环境准备由 [init-unix.sh](init-unix.sh) 共用实现。详见 [Python 环境规则](../../rules/python-environment.md)。
+
+环境准备阶段使用根目录中由 Git 忽略的 `.venv-setup.lock/` 防止并发写入。如果进程被强制终止而留下锁，确认没有其他初始化在运行后，可以移除这个空目录。
