@@ -40,5 +40,5 @@ powershell.exe -NoProfile -File $bootstrap
 | --- | --- |
 | Agent 指令、规则、配置及共享技能的归属 | [项目目录结构](.agents/rules/directory-structure.md) |
 | Claude Code、Codex、Gemini CLI、Copilot CLI、Pi、OpenCode 和 DSH 的目录约定 | [Agent 目录参考](.agents/references/project-structure/) |
-| GitHub 工作流和仓库配置 | [GitHub 仓库配置说明](.github/README.md) · [占位 CI](.github/workflows/ci.yml) |
+| GitHub 工作流和仓库配置 | [GitHub 仓库配置说明](.github/repository-guide.md) · [占位 CI](.github/workflows/ci.yml) |
 | 编辑器约定和本地环境变量模板 | [EditorConfig](.editorconfig) · [环境变量模板](.env.example) |

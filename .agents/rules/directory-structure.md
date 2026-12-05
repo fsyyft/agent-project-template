@@ -20,7 +20,7 @@ SPDX-License-Identifier: MIT
 | 多个技能共用的脚本、项目初始化脚本 | 放在 `.agents/scripts/`。执行 Python 时遵循 [Python 环境规则](python-environment.md)。 |
 | 可反复查阅的 Agent 资料 | 放在 `.agents/references/`，按主题组织。 |
 | 从模板下载并初始化本地仓库的入口 | `.github/scripts/` 存放独立的下载入口，下载后调用 [`.agents/scripts/init-project/`](../scripts/init-project/) 下的平台脚本。使用方法见[仓库模板使用指南](../../.github/docs/repository-template.md#直接初始化本地仓库)。 |
-| GitHub 仓库操作说明 | 放在 `.github/docs/`，从 [`.github/README.md`](../../.github/README.md) 导航。开启仓库模板、从模板建仓或处理模板更新时，查阅[仓库模板使用指南](../../.github/docs/repository-template.md)。 |
+| GitHub 仓库操作说明 | 放在 `.github/docs/`，从 [GitHub 仓库配置说明](../../.github/repository-guide.md) 导航。开启仓库模板、从模板建仓或处理模板更新时，查阅[仓库模板使用指南](../../.github/docs/repository-template.md)。 |
 | 项目文档、归档或记忆等产出 | 按需在 `docs/` 下组织。相关技能有存放约定时，按技能约定执行。 |
 
 ## 当前目录
@@ -53,7 +53,7 @@ agent-project-template/
 │       ├── opencode/opencode.json
 │       └── pi/settings.json           # 备用
 ├── .github/
-│   ├── README.md                       # GitHub 配置目录说明与文档导航
+│   ├── repository-guide.md             # GitHub 配置目录说明与文档导航
 │   ├── docs/
 │   │   └── repository-template.md      # GitHub 仓库模板使用指南
 │   ├── scripts/
