@@ -6,98 +6,97 @@ SPDX-License-Identifier: MIT
 
 # 项目目录结构
 
-新增或移动 Agent 指令、配置、技能、参考资料或脚本时，按这里的归属选择路径。
+新增或移动文件时，按用途选择维护位置。Agent 的共享源文件集中在 `.agents/`，各工具从初始化生成的入口加载。工作流、模板下载脚本和 GitHub 仓库文档集中在 `.github/`。
 
-## 文件放置规则
+## 源文件放在哪里
 
 | 内容 | 维护位置 |
 | --- | --- |
-| 项目通用指令和查阅索引 | [`.agents/AGENTS.md`](../AGENTS.md)。具体约束放到对应的规则文件，在索引中写明查阅场景。 |
-| Agent 项目配置 | 在 [`.agents/settings/`](../settings/) 下按工具维护原始配置，用初始化脚本建立本地加载入口。 |
-| Agent 定义和命令 | 在 `.agents/` 的真实路径下维护，文件名和相对位置按工具确定。查阅[各智能体的目录参考](../references/project-structure/)。 |
-| 目录、Python 环境、沟通偏好等项目规则 | [`.agents/rules/`](./)，按主题维护。 |
-| 技能及其专用脚本、资料和资源 | 按需建在 `.agents/skills/<技能名>/`，配套内容随技能存放。 |
-| 多个技能共用的脚本、项目初始化脚本 | 放在 `.agents/scripts/`。执行 Python 时遵循 [Python 环境规则](python-environment.md)。 |
-| 可反复查阅的 Agent 资料 | 放在 `.agents/references/`，按主题组织。 |
-| 从模板下载并初始化本地仓库的入口 | `.github/scripts/` 存放独立的下载入口，下载后调用 [`.agents/scripts/init-project/`](../scripts/init-project/) 下的平台脚本。使用方法见[仓库模板使用指南](../../.github/docs/repository-template.md#直接初始化本地仓库)。 |
-| GitHub 仓库操作说明 | 放在 `.github/docs/`，从 [GitHub 仓库配置说明](../../.github/repository-guide.md) 导航。开启仓库模板、从模板建仓或处理模板更新时，查阅[仓库模板使用指南](../../.github/docs/repository-template.md)。 |
-| 项目文档、归档或记忆等产出 | 按需在 `docs/` 下组织。相关技能有存放约定时，按技能约定执行。 |
+| 项目通用指令与任务索引 | [`.agents/AGENTS.md`](../AGENTS.md) |
+| 具体约定 | [`.agents/rules/`](./)，按主题归档。Python 脚本遵循 [Python 环境规则](python-environment.md)。 |
+| 多媒体角色指令 | [`.agents/agents/`](../agents/)，每个角色一个 Markdown 文件。委派条件见[多媒体委派规则](../AGENTS.md#多媒体委派)。 |
+| Agent 配置源文件 | [`.agents/settings/`](../settings/)，按工具维护。其他角色、命令和工具目录约定见[各智能体的目录参考](../references/project-structure/)。 |
+| 项目技能及其专用脚本、资料 | 按需建立 `.agents/skills/<技能名>/`，配套文件与技能放在一起。 |
+| 共享脚本、项目初始化脚本 | [`.agents/scripts/`](../scripts/)，按能力组织。各脚本的配套测试和使用说明放在同一目录。 |
+| 供 Agent 按需查阅的资料 | [`.agents/references/`](../references/)，按主题组织。 |
+| 项目交付文档、归档等 | 按需在 `docs/` 下组织。技能有自己的归档路径时，按该技能的约定放置。 |
+| GitHub 工作流、模板下载入口、仓库运维文档 | [`.github/`](../../.github/)。内容分别放在 `workflows/`、`scripts/`、`docs/`，维护入口见[GitHub 仓库配置说明](../../.github/repository-guide.md)。 |
 
-## 当前目录
-
-下图列出当前仓库的源文件和配置。工具入口软链接和运行产物见下一节。
+## 当前仓库布局
 
 ```text
 agent-project-template/
 ├── .agents/
 │   ├── AGENTS.md
-│   ├── agents/                         # DSH 默认读取的角色 Markdown
+│   ├── agents/                         # 五个多媒体角色的源文件
 │   ├── references/
-│   │   ├── media-agents.md             # 多媒体角色配置与转换说明
-│   │   └── project-structure/          # 七个智能体的目录参考
+│   │   ├── media-agents.md
+│   │   ├── model-routing.md
+│   │   └── project-structure/          # 各智能体的目录参考
 │   ├── rules/
 │   │   ├── directory-structure.md
 │   │   ├── python-environment.md
 │   │   └── user-preferences.md
 │   ├── scripts/
-│   │   ├── init-project/
-│   │   │   ├── README.md               # 初始化用法与链接映射
-│   │   │   ├── init-macos.sh           # macOS 入口
-│   │   │   ├── init-linux.sh           # Linux 入口
-│   │   │   ├── init-unix.sh            # macOS 和 Linux 共用的环境引导
-│   │   │   ├── init-windows.ps1        # Windows PowerShell 入口
-│   │   │   └── initialize.py          # 三平台共用的软链接实现
-│   │   └── media-agents/sync.py        # 原生媒体子 Agent 的生成与检查
-│   └── settings/
-│       ├── claude/settings.json
-│       ├── codex/config.toml
-│       ├── copilot/settings.json
-│       ├── gemini/settings.json       # 备用
-│       ├── opencode/opencode.json
-│       └── pi/settings.json           # 备用
-├── .github/
-│   ├── repository-guide.md             # GitHub 配置目录说明与文档导航
-│   ├── docs/
-│   │   └── repository-template.md      # GitHub 仓库模板使用指南
-│   ├── scripts/
-│   │   ├── bootstrap.sh                # macOS 和 Linux 本地建仓入口
-│   │   └── bootstrap.ps1               # Windows 本地建仓入口
-│   └── workflows/
-│       └── ci.yml                      # 占位 CI
-├── .vscode/                            # VS Code 工作区配置与说明
-├── .editorconfig                       # 编码、缩进和换行规则
-├── .env.example                        # 本地环境变量模板
-├── .gitattributes                      # Git LFS 文件类型规则
-├── .gitignore                          # 本地入口和生成物忽略规则
+│   │   ├── init-project/               # macOS、Linux、Windows 初始化入口
+│   │   ├── media-agents/sync.py        # 生成和检查原生角色注册文件
+│   │   ├── image-generation/generate.py
+│   │   ├── video-generation/generate.py
+│   │   ├── text-to-speech/generate.py
+│   │   └── speech-to-text/transcribe.py
+│   └── settings/                      # 按工具组织的配置源
+├── .github/                           # GitHub 工作流、模板下载入口和仓库指南
+├── .vscode/                           # VS Code 工作区配置与说明
+├── .editorconfig
+├── .env.example                       # 本地网关地址、模型和密钥变量模板
+├── .gitattributes
+├── .gitignore
 ├── README.md
-└── requirements.txt                   # Python 依赖清单，目前为空
+└── requirements.txt                   # 项目 Python 依赖清单
 ```
 
-## 本地初始化入口和产物
+### 多媒体角色与脚本
 
-新检出后，按[项目初始化说明](../scripts/init-project/README.md)运行对应平台的入口。入口准备或复用根目录的 `.venv/`，再直接运行 [initialize.py](../scripts/init-project/initialize.py)。脚本先建立工具目录和共享指令入口，再建立项目配置入口。所有软链接均使用相对目标。
+| 能力 | 角色源文件 | 执行脚本 | 默认产物目录 |
+| --- | --- | --- | --- |
+| 图片识别 | [image-vision](../agents/image-vision.md) | 由具备视觉能力的子 Agent 直接处理 | 按任务交付 |
+| 图片生成与编辑 | [image-generator](../agents/image-generator.md) | [generate.py](../scripts/image-generation/generate.py) | `.agents/cache/image-generation/` |
+| 视频生成与查询 | [video-generator](../agents/video-generator.md) | [generate.py](../scripts/video-generation/generate.py) | `.agents/cache/video-generation/` |
+| 文字转语音 | [text-to-speech](../agents/text-to-speech.md) | [generate.py](../scripts/text-to-speech/generate.py) | `.agents/cache/text-to-speech/` |
+| 语音转写与字幕 | [speech-to-text](../agents/speech-to-text.md) | [transcribe.py](../scripts/speech-to-text/transcribe.py) | `.agents/cache/speech-to-text/` |
 
-| 根目录入口或本地路径 | 目标或用途 |
-| --- | --- |
-| `.claude`、`.codex`、`.gemini`、`.pi`、`.dsh` | 目录软链接，指向 `.agents/`。 |
-| `.opencode` | 目录软链接，指向 `.agents/settings/opencode/project/`，使用 OpenCode 原生角色格式。 |
-| `AGENTS.md` | 文件软链接，指向 `.agents/AGENTS.md`。 |
-| `.venv/`、`.venv-setup.lock/` | 项目 Python 虚拟环境及其准备阶段使用的锁。 |
-| `.agents/scripts/tmp/{yyMMdd-pid}/` | 临时编写的 Python 代码先落盘到这里。已有脚本由项目虚拟环境中的 Python 直接运行。 |
-| `.env` | 按需由 [`.env.example`](../../.env.example) 复制并填写的本地配置。 |
+脚本从项目根目录的 `.env` 读取网关配置。DSH 的委派条件由角色文件和会话决定，见[多媒体委派规则](../AGENTS.md#多媒体委派)。配置角色模型或脚本的网关模型时，查阅[模型路由说明](../references/model-routing.md)。为 Claude Code、Codex 或 OpenCode 生成原生角色时，按[角色转换说明](../references/media-agents.md)运行同步脚本。
 
-使用 `.agents/` 的真实路径编辑共享内容。已有正确链接可复用，路径冲突由初始化脚本报告并保留原路径。`.github/` 使用真实目录，可在其中维护 GitHub 工作流。初始化会创建缺失的目录，并将旧版 `.github → .agents` 软链接迁移为真实目录。Copilot CLI 的共享技能可直接维护在 `.agents/skills/`。
+## 本地初始化入口
+
+新检出后，按[项目初始化说明](../scripts/init-project/README.md)运行对应平台的入口。平台脚本准备或复用 `.venv/`，再由 [initialize.py](../scripts/init-project/initialize.py) 创建相对软链接。已有正确链接可以复用，路径冲突由初始化脚本报告。共享内容统一编辑 `.agents/` 下的源文件。
 
 ### 项目配置入口
 
-| 工具读取的位置 | 版本库中的配置源 |
+| 本地加载入口 | 初始化生成的目标或配置源 |
 | --- | --- |
-| `.claude/settings.json` | [Claude Code](../settings/claude/settings.json) |
-| `.codex/config.toml` | [Codex](../settings/codex/config.toml) |
-| `.github/copilot/settings.json` | [Copilot CLI](../settings/copilot/settings.json)，通过真实 `.github/` 下的 `copilot` 目录软链接读取。 |
-| 根目录 `opencode.json` | [OpenCode](../settings/opencode/opencode.json) |
-| Gemini CLI 和 Pi 的备用配置 | [Gemini CLI](../settings/gemini/settings.json) · [Pi](../settings/pi/settings.json) |
+| 根目录 `AGENTS.md` | [`.agents/AGENTS.md`](../AGENTS.md) |
+| `.claude/`、`.codex/`、`.gemini/`、`.pi/`、`.dsh/`、`.opencode/` | `.agents/` |
+| `.github/copilot/` | [`.agents/settings/copilot/`](../settings/copilot/)。父目录 `.github/` 由仓库直接维护，`settings.json` 从 [Copilot CLI 配置](../settings/copilot/settings.json)加载。 |
+| `.claude/settings.json`、`.gemini/settings.json`、`.pi/settings.json` | 通过 `.agents/settings.json` 统一加载 [Claude Code 配置](../settings/claude/settings.json)。[Gemini CLI](../settings/gemini/settings.json)和 [Pi](../settings/pi/settings.json) 的独立配置源按需使用。 |
+| `.codex/config.toml` | 通过 `.agents/config.toml` 加载 [Codex 配置](../settings/codex/config.toml)。 |
+| 根目录 `opencode.json` | [OpenCode 配置](../settings/opencode/opencode.json) |
 
-`.claude/settings.json`、`.gemini/settings.json` 和 `.pi/settings.json` 最终都经过同一个 `.agents/settings.json`。初始化会提示冲突，这个入口统一链接到 Claude Code 的原始配置。Gemini CLI 和 Pi 的独立配置保留在各自的子目录，默认入口不会读到这两份备用文件。DSH 的主配置随用户 profile 管理，项目级入口见 [DSH 目录参考](../references/project-structure/dsh.md)。
+当前工作区的 `.opencode/` 指向 `.agents/settings/opencode/project/`，所以 `.opencode/agents/` 对应 OpenCode 的生成注册目录。新检出按默认值初始化时，`.opencode/agents/` 指向 `.agents/agents/`，这里存放角色源文件，生成注册文件写入 `.agents/settings/opencode/project/agents/`。在当前工作区重跑初始化会报告链接目标冲突。
 
-团队共享的指令、规则、脚本和配置原件通过 Git 管理。生成的软链接和本地产物由 [`.gitignore`](../../.gitignore) 忽略。二进制资源的 Git LFS 匹配规则见 [`.gitattributes`](../../.gitattributes)。
+初始化会将旧版 `.github → .agents` 软链接迁移为真实目录，并为 Copilot 建立独立配置入口。
+
+DSH 的主配置归用户 profile 管理，项目入口和加载规则见 [DSH 目录参考](../references/project-structure/dsh.md)。使用远端模板下载入口建仓，或处理模板更新时，查阅[仓库模板使用指南](../../.github/docs/repository-template.md)。
+
+## 本地文件和生成产物
+
+| 路径 | 用途 |
+| --- | --- |
+| `.env` | 按需参考 [`.env.example`](../../.env.example)填写本机网关地址、模型和凭据。 |
+| `.venv/`、`.venv-setup*.lock/` | 项目的 Python 虚拟环境及初始化锁。 |
+| `.agents/cache/` | 生图、视频、音频、转写文本和字幕等运行产物。脚本支持显式指定其他输出位置。 |
+| `.agents/scripts/tmp/{yyMMdd-pid}/` | 本次任务临时编写的 Python 脚本，命名和执行方式见 [Python 环境规则](python-environment.md)。 |
+| `.agents/agents/registered/` | Claude Code 和 Codex 的生成注册文件。 |
+| `.agents/settings/opencode/project/agents/` | OpenCode 的生成注册文件，通过 `.opencode/agents/` 加载。 |
+
+团队共享的源文件通过 Git 管理。[`.gitignore`](../../.gitignore)覆盖本地软链接、环境变量、缓存和临时脚本。当前两个注册输出目录都没有匹配的忽略规则，启用同步后提交前应核对 `git status`，提交内容以角色源文件为准。需要纳入版本管理的二进制文件按 [`.gitattributes`](../../.gitattributes) 的匹配规则处理。
