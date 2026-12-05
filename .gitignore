@@ -27,6 +27,7 @@ $RECYCLE.BIN/
 .idea/workspace.xml
 .idea/shelf/
 .vs/
+/.vscode/settings.local.json
 *.suo
 *.user
 *.userosscache
