@@ -31,20 +31,23 @@ SPDX-License-Identifier: MIT
 agent-project-template/
 ├── .agents/
 │   ├── AGENTS.md
+│   ├── agents/                         # DSH 默认读取的角色 Markdown
 │   ├── references/
+│   │   ├── media-agents.md             # 多媒体角色配置与转换说明
 │   │   └── project-structure/          # 七个智能体的目录参考
 │   ├── rules/
 │   │   ├── directory-structure.md
 │   │   ├── python-environment.md
 │   │   └── user-preferences.md
 │   ├── scripts/
-│   │   └── init-project/
-│   │       ├── README.md               # 初始化用法与链接映射
-│   │       ├── init-macos.sh           # macOS 入口
-│   │       ├── init-linux.sh           # Linux 入口
-│   │       ├── init-unix.sh            # macOS 和 Linux 共用的环境引导
-│   │       ├── init-windows.ps1        # Windows PowerShell 入口
-│   │       └── initialize.py          # 三平台共用的软链接实现
+│   │   ├── init-project/
+│   │   │   ├── README.md               # 初始化用法与链接映射
+│   │   │   ├── init-macos.sh           # macOS 入口
+│   │   │   ├── init-linux.sh           # Linux 入口
+│   │   │   ├── init-unix.sh            # macOS 和 Linux 共用的环境引导
+│   │   │   ├── init-windows.ps1        # Windows PowerShell 入口
+│   │   │   └── initialize.py          # 三平台共用的软链接实现
+│   │   └── media-agents/sync.py        # 原生媒体子 Agent 的生成与检查
 │   └── settings/
 │       ├── claude/settings.json
 │       ├── codex/config.toml
@@ -76,7 +79,8 @@ agent-project-template/
 
 | 根目录入口或本地路径 | 目标或用途 |
 | --- | --- |
-| `.claude`、`.codex`、`.gemini`、`.pi`、`.opencode`、`.dsh` | 目录软链接，统一指向 `.agents/`。 |
+| `.claude`、`.codex`、`.gemini`、`.pi`、`.dsh` | 目录软链接，指向 `.agents/`。 |
+| `.opencode` | 目录软链接，指向 `.agents/settings/opencode/project/`，使用 OpenCode 原生角色格式。 |
 | `AGENTS.md` | 文件软链接，指向 `.agents/AGENTS.md`。 |
 | `.venv/`、`.venv-setup.lock/` | 项目 Python 虚拟环境及其准备阶段使用的锁。 |
 | `.agents/scripts/tmp/{yyMMdd-pid}/` | 临时编写的 Python 代码先落盘到这里。已有脚本由项目虚拟环境中的 Python 直接运行。 |
