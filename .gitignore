@@ -53,8 +53,8 @@ $RECYCLE.BIN/
 !/.codex/
 /.gemini
 !/.gemini/
-/.github
-!/.github/
+/.github/copilot
+!/.github/copilot/
 /.pi
 !/.pi/
 /.opencode
@@ -64,8 +64,6 @@ $RECYCLE.BIN/
 /AGENTS.md
 /.agents/settings.json
 /.agents/config.toml
-/.agents/copilot
-!/.agents/copilot/
 /opencode.json
 
 # Agent 的临时 Python 脚本

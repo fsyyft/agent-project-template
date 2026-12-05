@@ -10,7 +10,6 @@ ENTRY_LINKS = (
     (".claude", ".agents", True),
     (".codex", ".agents", True),
     (".gemini", ".agents", True),
-    (".github", ".agents", True),
     (".pi", ".agents", True),
     (".opencode", ".agents", True),
     (".dsh", ".agents", True),
@@ -21,7 +20,7 @@ ENTRY_LINKS = (
 CONFIG_LINKS = (
     (".agents/settings.json", ".agents/settings/claude/settings.json", False),
     (".agents/config.toml", ".agents/settings/codex/config.toml", False),
-    (".agents/copilot", ".agents/settings/copilot", True),
+    (".github/copilot", ".agents/settings/copilot", True),
     ("opencode.json", ".agents/settings/opencode/opencode.json", False),
 )
 
@@ -56,6 +55,17 @@ def initialize_links(project_root: Path) -> None:
     if not copilot_settings.is_file():
         raise FileNotFoundError(f"缺少 Copilot CLI 配置 {copilot_settings}。")
 
+    github_directory = project_root / ".github"
+    legacy_github = False
+    if github_directory.is_symlink():
+        legacy_github = Path(os.readlink(github_directory)) == Path(".agents")
+        if not legacy_github:
+            raise OSError(f"项目需要实际目录 {github_directory}。")
+    elif github_directory.exists() and (
+        not github_directory.is_dir() or github_directory.resolve() != github_directory
+    ):
+        raise OSError(f"项目需要实际目录 {github_directory}。")
+
     links = ENTRY_LINKS + CONFIG_LINKS
     for _, target, is_directory in links:
         target_path = project_root / target
@@ -66,8 +76,15 @@ def initialize_links(project_root: Path) -> None:
     pending = [
         (name, target, is_directory)
         for name, target, is_directory in links
-        if not link_is_ready(project_root / name, project_root / target)
+        if (legacy_github and name == ".github/copilot")
+        or not link_is_ready(project_root / name, project_root / target)
     ]
+
+    if legacy_github:
+        # 旧入口只是一条链接，删除它不会改动 .agents 中的文件。
+        github_directory.unlink()
+        print("已移除旧的 .github → .agents 目录软链接。")
+    github_directory.mkdir(exist_ok=True)
 
     print(
         "Claude Code、Gemini CLI 和 Pi 的默认 settings.json 共用同一路径。"
@@ -87,6 +104,10 @@ def initialize_links(project_root: Path) -> None:
         else:
             created += 1
             print(f"已创建 {name} → {target}")
+
+    legacy_copilot = agents_directory / "copilot"
+    if legacy_copilot.is_symlink() and Path(os.readlink(legacy_copilot)) == Path("settings/copilot"):
+        legacy_copilot.unlink()
 
     print(f"项目软链接已就绪，本次创建 {created} 个，复用 {len(links) - created} 个。")
 

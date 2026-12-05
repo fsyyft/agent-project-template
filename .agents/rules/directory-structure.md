@@ -64,13 +64,13 @@ agent-project-template/
 
 | 根目录入口或本地路径 | 目标或用途 |
 | --- | --- |
-| `.claude`、`.codex`、`.gemini`、`.github`、`.pi`、`.opencode`、`.dsh` | 目录软链接，统一指向 `.agents/`。 |
+| `.claude`、`.codex`、`.gemini`、`.pi`、`.opencode`、`.dsh` | 目录软链接，统一指向 `.agents/`。 |
 | `AGENTS.md` | 文件软链接，指向 `.agents/AGENTS.md`。 |
 | `.venv/`、`.venv-setup.lock/` | 项目 Python 虚拟环境及其准备阶段使用的锁。 |
 | `.agents/scripts/tmp/{yyMMdd-pid}/` | 临时编写的 Python 代码先落盘到这里。已有脚本由项目虚拟环境中的 Python 直接运行。 |
 | `.env` | 按需由 [`.env.example`](../../.env.example) 复制并填写的本地配置。 |
 
-使用 `.agents/` 的真实路径编辑共享内容。已有正确链接可复用，路径冲突由初始化脚本报告并保留原路径。如果其他检出已有真实的 `.github/` 目录，初始化会报告路径冲突并保留原目录。
+使用 `.agents/` 的真实路径编辑共享内容。已有正确链接可复用，路径冲突由初始化脚本报告并保留原路径。`.github/` 使用真实目录，可在其中维护 GitHub 工作流。初始化会创建缺失的目录，并将旧版 `.github → .agents` 软链接迁移为真实目录。Copilot CLI 的共享技能可直接维护在 `.agents/skills/`。
 
 ### 项目配置入口
 
@@ -78,7 +78,7 @@ agent-project-template/
 | --- | --- |
 | `.claude/settings.json` | [Claude Code](../settings/claude/settings.json) |
 | `.codex/config.toml` | [Codex](../settings/codex/config.toml) |
-| `.github/copilot/settings.json` | [Copilot CLI](../settings/copilot/settings.json)，通过 `.github` 和 `.agents/copilot` 两个目录软链接读取。 |
+| `.github/copilot/settings.json` | [Copilot CLI](../settings/copilot/settings.json)，通过真实 `.github/` 下的 `copilot` 目录软链接读取。 |
 | 根目录 `opencode.json` | [OpenCode](../settings/opencode/opencode.json) |
 | Gemini CLI 和 Pi 的备用配置 | [Gemini CLI](../settings/gemini/settings.json) · [Pi](../settings/pi/settings.json) |
 
