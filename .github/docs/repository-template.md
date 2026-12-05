@@ -32,6 +32,42 @@ gh repo create fsyyft/my-new-project \
 
 克隆后进入新仓库根目录，按对应平台的入口运行一次项目初始化。这一步会创建或复用 `.venv`，并建立本地 Agent 指令及配置软链接。模板分发的是已提交的文件，初始化产物由各检出自行生成。 [项目初始化说明](../../.agents/scripts/init-project/README.md)
 
+## 直接初始化本地仓库
+
+先在终端进入一个完全空的目录。隐藏文件和悬空软链接也算已有内容。两个入口用 Git 下载模板，默认取 `develop`，也可指定标签或分支。脚本只导出模板的跟踪文件，再用 `git init` 建立独立的本地仓库。此方式无需 `gh` 或 GitHub 的模板开关，首次提交及远端设置由新项目维护者完成。
+
+### macOS 和 Linux
+
+需要 Git、POSIX `sh`、Bash 和 Python 3。管道方式还需要 `curl`。
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/fsyyft/agent-project-template/develop/.github/scripts/bootstrap.sh | sh
+```
+
+要指定已有标签，可下载脚本到目标目录之外，查阅后再运行。标签决定下载哪版模板文件，脚本本身来自命令中的 URL。
+
+```sh
+bootstrap_file=$(mktemp)
+curl -fsSL https://raw.githubusercontent.com/fsyyft/agent-project-template/develop/.github/scripts/bootstrap.sh -o "$bootstrap_file" &&
+  sh "$bootstrap_file" v0.0.1
+```
+
+### Windows
+
+需要 Windows PowerShell 5.1 或 PowerShell 7、Git 和 Python 3。启动脚本下载到系统临时目录，执行时保留当前空目录作为项目根。Windows 还需要有权创建文件和目录软链接，可使用开发者模式。 [Windows 初始化说明](../../.agents/scripts/init-project/README.md)
+
+```powershell
+$bootstrap = Join-Path ([IO.Path]::GetTempPath()) ('agent-bootstrap-{0}.ps1' -f [Guid]::NewGuid())
+Invoke-WebRequest -UseBasicParsing `
+    -Uri 'https://raw.githubusercontent.com/fsyyft/agent-project-template/develop/.github/scripts/bootstrap.ps1' `
+    -OutFile $bootstrap -ErrorAction Stop
+powershell.exe -NoProfile -File $bootstrap
+```
+
+使用 PowerShell 7 时可将最后一行的 `powershell.exe` 改为 `pwsh`。指定标签时，在 `-File $scriptPath` 后加 `-Ref v0.0.1`。
+
+脚本会调用当前平台的项目初始化入口，准备 `.venv` 和 Agent 软链接。全部成功后，下载入口将新项目的根 `README.md` 清空，文件保留供填写项目说明。如果模板文件已经写入，但项目初始化报错，模板 README 会保留。解决错误后，从项目根重跑对应平台的初始化入口，再按需替换 README。例如 Linux 上缺少 `venv` 或 `ensurepip` 时，先补齐发行版的 Python 虚拟环境组件。如果失败留下了残缺的 `.venv`，先检查并处理该目录，再重跑初始化。 [项目初始化命令](../../.agents/scripts/init-project/README.md)
+
 ## 模板创建与克隆的区别
 
 | 要点 | 从模板创建仓库 | `git clone` |

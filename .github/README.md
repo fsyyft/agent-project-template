@@ -4,7 +4,7 @@
 
 ## 仓库模板
 
-需要开启 **Template repository**、用模板创建新仓库，或确认模板更新如何影响下游项目时，查阅 [GitHub 仓库模板使用指南](docs/repository-template.md)。
+需要直接初始化本地仓库、开启 **Template repository**、用模板创建 GitHub 仓库，或确认模板更新如何影响下游项目时，查阅 [GitHub 仓库模板使用指南](docs/repository-template.md)。
 
 ## Copilot CLI 与共享技能
 

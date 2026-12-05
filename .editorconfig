@@ -28,6 +28,10 @@ indent_size = 2
 indent_style = space
 indent_size = 4
 
+# Windows PowerShell 5.1 通过 BOM 识别此脚本中的 UTF-8 中文。
+[.github/scripts/bootstrap.ps1]
+charset = utf-8-bom
+
 # Shell、Bash 和 Zsh 脚本用 2 个空格缩进。
 [*.{sh,bash,zsh}]
 indent_style = space
