@@ -1,0 +1,17 @@
+name: CI
+
+"on": [push, pull_request]
+
+permissions: {}
+
+jobs:
+  log-event:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log event and ref type
+        shell: bash
+        env:
+          EVENT_TYPE: ${{ github.event_name == 'pull_request' && 'pr' || 'push' }}
+          REF_TYPE: ${{ github.event_name == 'pull_request' && 'branch' || github.ref_type }}
+        run: |
+          printf 'event=%s ref=%s\n' "$EVENT_TYPE" "$REF_TYPE"

@@ -1,0 +1,46 @@
+# 从此目录开始应用项目配置，停止向上查找父目录中的 .editorconfig。
+root = true
+
+# 全局默认规则，下面的文件类型规则可以覆盖这些值。
+[*]
+# 文本文件使用 UTF-8 编码。
+charset = utf-8
+# 保存时清除行尾多余的空格和 Tab。
+trim_trailing_whitespace = true
+# 确保文件以换行符结尾。
+insert_final_newline = true
+# 默认使用 LF，统一跨平台开发时的文本换行。
+end_of_line = lf
+
+# Go 源文件使用 Tab 缩进，与 gofmt 一致。
+[*.go]
+indent_style = tab
+# Tab 在编辑器中显示为 4 列。
+tab_width = 4
+
+# HTML、样式表、JavaScript、TypeScript 以及 JSON、YAML 文件用 2 个空格缩进。
+[*.{html,css,scss,js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,yaml,yml}]
+indent_style = space
+indent_size = 2
+
+# Python、Java、C#、PHP 和 PowerShell 文件用 4 个空格缩进。
+[*.{py,pyi,java,cs,php,ps1,psm1,psd1}]
+indent_style = space
+indent_size = 4
+
+# Shell、Bash 和 Zsh 脚本用 2 个空格缩进。
+[*.{sh,bash,zsh}]
+indent_style = space
+indent_size = 2
+
+# Windows 批处理脚本使用 CRLF 换行。
+[*.{bat,cmd}]
+end_of_line = crlf
+
+# 保留 Markdown 行尾空白，两个行尾空格可表示硬换行。
+[*.md]
+trim_trailing_whitespace = false
+
+# Makefile 和 .mk 文件使用 Tab，以符合 Make 对 recipe 命令的默认语法要求。
+[{Makefile,makefile,GNUmakefile,*.mk}]
+indent_style = tab
