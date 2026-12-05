@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | [角色文件](../agents/image-generator.md)的 `model` | `magpie-responses/codex/gpt-6.1-terra` | DSH 用 `magpie-responses` 选择模型提供方，由该提供方请求 `codex/gpt-6.1-terra`，启动子 Agent。 |
 | 项目根目录 `.env` 的 `IMAGE_MODEL`，或生图脚本的 `--model` | `openai/gpt-image-2` | 脚本将完整值传给 Magpie 的图片接口。Magpie 用 `openai/` 指定上游路由，并在该路由上调用 `gpt-image-2`。 |
+| 项目根目录 `.env` 的 `VIDEO_MODEL`，或视频脚本的 `--model` | `grok/grok-imagine-video-1.5` | 视频脚本用 `grok/` 选择 Magpie 的 Grok 视频路由。[视频角色](../agents/video-generator.md)通过 DSH 运行并调用该脚本。 |
 
 ## DSH 提供方 ID
 
@@ -23,6 +24,8 @@
 ## Magpie 网关路由前缀
 
 网关路由前缀由 Magpie 在收到模型 ID 后解析。例如 `codex/gpt-6.1-terra` 中的 `codex/` 选择 Codex 路由，`openai/gpt-image-2` 中的 `openai/` 选择 OpenAI 路由。省略前缀时，Magpie 按自身的路由配置选择上游。例如此前直接请求 `gpt-image-2` 时，网关实际选中了 OpenAI 路由。
+
+查询视频模型时，访问 Magpie 的 `GET /v1/models?kind=video`。本机返回的模型列表含 `grok/grok-imagine-video-1.5`。
 
 生图脚本通过 `IMAGE_BASE_URL` 直接连接网关，向 `/images/generations` 或 `/images/edits` 发送请求。`IMAGE_MODEL` 填网关接受的模型 ID，`--model` 可为单次调用覆盖该值。例如 `IMAGE_MODEL=openai/gpt-image-2`。`magpie-responses/openai/gpt-image-2` 会作为完整模型 ID 原样发给网关，本项目实测该写法返回 HTTP 404。[脚本实现](../scripts/image-generation/generate.py) · [环境变量示例](../../.env.example)
 
