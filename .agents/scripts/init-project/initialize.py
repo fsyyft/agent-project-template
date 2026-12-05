@@ -10,6 +10,7 @@ ENTRY_LINKS = (
     (".claude", ".agents", True),
     (".codex", ".agents", True),
     (".gemini", ".agents", True),
+    (".github", ".agents", True),
     (".pi", ".agents", True),
     (".opencode", ".agents", True),
     (".dsh", ".agents", True),
@@ -20,6 +21,7 @@ ENTRY_LINKS = (
 CONFIG_LINKS = (
     (".agents/settings.json", ".agents/settings/claude/settings.json", False),
     (".agents/config.toml", ".agents/settings/codex/config.toml", False),
+    (".agents/copilot", ".agents/settings/copilot", True),
     ("opencode.json", ".agents/settings/opencode/opencode.json", False),
 )
 
@@ -49,6 +51,10 @@ def initialize_links(project_root: Path) -> None:
     agents_directory = project_root / ".agents"
     if not agents_directory.is_dir() or agents_directory.is_symlink():
         raise OSError(f"项目需要实际目录 {agents_directory}。")
+
+    copilot_settings = agents_directory / "settings/copilot/settings.json"
+    if not copilot_settings.is_file():
+        raise FileNotFoundError(f"缺少 Copilot CLI 配置 {copilot_settings}。")
 
     links = ENTRY_LINKS + CONFIG_LINKS
     for _, target, is_directory in links:
