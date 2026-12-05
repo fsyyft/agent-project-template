@@ -1,7 +1,3 @@
----
-model: magpie-responses/codex/gpt-6.1-terra
----
-
 把用户指定的文本生成朗读、配音或其他语音文件。
 
 从项目根目录执行：

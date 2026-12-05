@@ -8,6 +8,7 @@
 | 项目根目录 `.env` 的 `IMAGE_MODEL`，或生图脚本的 `--model` | `openai/gpt-image-2` | 脚本将完整值传给 Magpie 的图片接口。Magpie 用 `openai/` 指定上游路由，并在该路由上调用 `gpt-image-2`。 |
 | 项目根目录 `.env` 的 `VIDEO_MODEL`，或视频脚本的 `--model` | `grok/grok-imagine-video-1.5` | 视频脚本用 `grok/` 选择 Magpie 的 Grok 视频路由。[视频角色](../agents/video-generator.md)通过 DSH 运行并调用该脚本。 |
 | 项目根目录 `.env` 的 `TTS_MODEL`，或语音脚本的 `--model` | `openai/gpt-4o-mini-tts` | 语音脚本把完整模型 ID 传给 Magpie 的语音合成接口。音色由 `TTS_VOICE` 或 `--voice` 指定。[文字转语音角色](../agents/text-to-speech.md) |
+| 项目根目录 `.env` 的 `STT_MODEL`，或转写脚本的 `--model` | `openai/whisper-1` | 转写脚本把完整模型 ID 传给 Magpie 的语音转写接口。[语音转文字角色](../agents/speech-to-text.md) |
 
 ## DSH 提供方 ID
 

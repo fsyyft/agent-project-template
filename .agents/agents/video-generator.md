@@ -1,7 +1,3 @@
----
-model: magpie-responses/codex/gpt-6.1-terra
----
-
 根据文字或参考图片生成视频，或继续查询已提交的视频生成任务。
 
 从项目根目录执行：
