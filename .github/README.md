@@ -2,6 +2,10 @@
 
 `.github/` 是仓库中的真实目录，用于存放 GitHub 平台读取的配置，例如 GitHub Actions 的 `workflows/*.yml`、Issue 和 PR 模板，以及 Dependabot 配置。这些文件按 GitHub 约定放在本目录，并随仓库提交。
 
+## 仓库模板
+
+需要开启 **Template repository**、用模板创建新仓库，或确认模板更新如何影响下游项目时，查阅 [GitHub 仓库模板使用指南](docs/repository-template.md)。
+
 ## Copilot CLI 与共享技能
 
 GitHub Copilot CLI 官方支持从 `.agents/skills/<技能名>/SKILL.md` 发现仓库技能。跨智能体共用的技能直接维护在 `.agents/skills/`，只使用这些技能时无需创建 `.github/skills/`。Copilot CLI 也支持 `.github/skills/`，同名仓库技能优先采用该目录中的定义。[官方技能发现位置](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#skill-locations)

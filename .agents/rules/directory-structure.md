@@ -19,6 +19,7 @@ SPDX-License-Identifier: MIT
 | 技能及其专用脚本、资料和资源 | 按需建在 `.agents/skills/<技能名>/`，配套内容随技能存放。 |
 | 多个技能共用的脚本、项目初始化脚本 | 放在 `.agents/scripts/`。执行 Python 时遵循 [Python 环境规则](python-environment.md)。 |
 | 可反复查阅的 Agent 资料 | 放在 `.agents/references/`，按主题组织。 |
+| GitHub 仓库操作说明 | 放在 `.github/docs/`，从 [`.github/README.md`](../../.github/README.md) 导航。开启仓库模板、从模板建仓或处理模板更新时，查阅[仓库模板使用指南](../../.github/docs/repository-template.md)。 |
 | 项目文档、归档或记忆等产出 | 按需在 `docs/` 下组织。相关技能有存放约定时，按技能约定执行。 |
 
 ## 当前目录
@@ -50,6 +51,13 @@ agent-project-template/
 │       ├── gemini/settings.json       # 备用
 │       ├── opencode/opencode.json
 │       └── pi/settings.json           # 备用
+├── .github/
+│   ├── README.md                       # GitHub 配置目录说明与文档导航
+│   ├── docs/
+│   │   └── repository-template.md      # GitHub 仓库模板使用指南
+│   └── workflows/
+│       └── ci.yml                      # 占位 CI
+├── .vscode/                            # VS Code 工作区配置与说明
 ├── .editorconfig                       # 编码、缩进和换行规则
 ├── .env.example                        # 本地环境变量模板
 ├── .gitattributes                      # Git LFS 文件类型规则
