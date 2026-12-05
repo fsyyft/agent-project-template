@@ -1,5 +1,5 @@
 ---
-model: null
+model: magpie-responses/codex/gpt-6.1-terra
 ---
 
 识别已有图片、截图、图表或照片，提取可见文字，或回答与图片内容有关的问题。
