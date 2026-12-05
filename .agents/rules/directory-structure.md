@@ -20,7 +20,7 @@ SPDX-License-Identifier: MIT
 | 多个技能共用的脚本、项目初始化脚本 | 放在 `.agents/scripts/`。执行 Python 时遵循 [Python 环境规则](python-environment.md)。 |
 | 可反复查阅的 Agent 资料 | 放在 `.agents/references/`，按主题组织。 |
 | 从模板下载并初始化本地仓库的入口 | `.github/scripts/` 存放独立的下载入口，下载后调用 [`.agents/scripts/init-project/`](../scripts/init-project/) 下的平台脚本。使用方法见[仓库模板使用指南](../../.github/docs/repository-template.md#直接初始化本地仓库)。 |
-| GitHub 仓库操作说明 | 放在 `.github/docs/`，从 [`.github/README.md`](../../.github/README.md) 导航。开启仓库模板、从模板建仓或处理模板更新时，查阅[仓库模板使用指南](../../.github/docs/repository-template.md)。 |
+| GitHub 仓库操作说明 | 放在 `.github/docs/`，从 [GitHub 仓库配置说明](../../.github/repository-guide.md) 导航。开启仓库模板、从模板建仓或处理模板更新时，查阅[仓库模板使用指南](../../.github/docs/repository-template.md)。 |
 | 项目文档、归档或记忆等产出 | 按需在 `docs/` 下组织。相关技能有存放约定时，按技能约定执行。 |
 
 ## 当前目录
@@ -31,20 +31,23 @@ SPDX-License-Identifier: MIT
 agent-project-template/
 ├── .agents/
 │   ├── AGENTS.md
+│   ├── agents/                         # DSH 默认读取的角色 Markdown
 │   ├── references/
+│   │   ├── media-agents.md             # 多媒体角色配置与转换说明
 │   │   └── project-structure/          # 七个智能体的目录参考
 │   ├── rules/
 │   │   ├── directory-structure.md
 │   │   ├── python-environment.md
 │   │   └── user-preferences.md
 │   ├── scripts/
-│   │   └── init-project/
-│   │       ├── README.md               # 初始化用法与链接映射
-│   │       ├── init-macos.sh           # macOS 入口
-│   │       ├── init-linux.sh           # Linux 入口
-│   │       ├── init-unix.sh            # macOS 和 Linux 共用的环境引导
-│   │       ├── init-windows.ps1        # Windows PowerShell 入口
-│   │       └── initialize.py          # 三平台共用的软链接实现
+│   │   ├── init-project/
+│   │   │   ├── README.md               # 初始化用法与链接映射
+│   │   │   ├── init-macos.sh           # macOS 入口
+│   │   │   ├── init-linux.sh           # Linux 入口
+│   │   │   ├── init-unix.sh            # macOS 和 Linux 共用的环境引导
+│   │   │   ├── init-windows.ps1        # Windows PowerShell 入口
+│   │   │   └── initialize.py          # 三平台共用的软链接实现
+│   │   └── media-agents/sync.py        # 原生媒体子 Agent 的生成与检查
 │   └── settings/
 │       ├── claude/settings.json
 │       ├── codex/config.toml
@@ -53,7 +56,7 @@ agent-project-template/
 │       ├── opencode/opencode.json
 │       └── pi/settings.json           # 备用
 ├── .github/
-│   ├── README.md                       # GitHub 配置目录说明与文档导航
+│   ├── repository-guide.md             # GitHub 配置目录说明与文档导航
 │   ├── docs/
 │   │   └── repository-template.md      # GitHub 仓库模板使用指南
 │   ├── scripts/
@@ -76,7 +79,8 @@ agent-project-template/
 
 | 根目录入口或本地路径 | 目标或用途 |
 | --- | --- |
-| `.claude`、`.codex`、`.gemini`、`.pi`、`.opencode`、`.dsh` | 目录软链接，统一指向 `.agents/`。 |
+| `.claude`、`.codex`、`.gemini`、`.pi`、`.dsh` | 目录软链接，指向 `.agents/`。 |
+| `.opencode` | 目录软链接，指向 `.agents/settings/opencode/project/`，使用 OpenCode 原生角色格式。 |
 | `AGENTS.md` | 文件软链接，指向 `.agents/AGENTS.md`。 |
 | `.venv/`、`.venv-setup.lock/` | 项目 Python 虚拟环境及其准备阶段使用的锁。 |
 | `.agents/scripts/tmp/{yyMMdd-pid}/` | 临时编写的 Python 代码先落盘到这里。已有脚本由项目虚拟环境中的 Python 直接运行。 |
