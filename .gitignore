@@ -45,6 +45,26 @@ $RECYCLE.BIN/
 *.log
 *.tmp
 
+# 项目初始化创建的本地 Agent 软链接
+/.claude
+!/.claude/
+/.codex
+!/.codex/
+/.gemini
+!/.gemini/
+/.github
+!/.github/
+/.pi
+!/.pi/
+/.opencode
+!/.opencode/
+/.dsh
+!/.dsh/
+/AGENTS.md
+
+# Agent 的临时 Python 脚本
+/.agents/scripts/tmp/
+
 # 通用构建产物
 build/
 dist/
@@ -58,6 +78,8 @@ coverage.out
 __pycache__/
 *.py[cod]
 .venv/
+/.venv-setup.lock/
+/.venv-setup-*.lock/
 venv/
 *.egg-info/
 .eggs/
