@@ -6,15 +6,21 @@ from pathlib import Path
 
 
 # 路径均相对于项目根。目录链接需要在 Windows 上显式声明类型。
-LINKS = (
+ENTRY_LINKS = (
     (".claude", ".agents", True),
     (".codex", ".agents", True),
     (".gemini", ".agents", True),
-    (".github", ".agents", True),
     (".pi", ".agents", True),
     (".opencode", ".agents", True),
     (".dsh", ".agents", True),
     ("AGENTS.md", ".agents/AGENTS.md", False),
+)
+
+# 工具目录链接共享物理父目录，因此在 .agents 下建立各自的入口。
+CONFIG_LINKS = (
+    (".agents/settings.json", ".agents/settings/claude/settings.json", False),
+    (".agents/config.toml", ".agents/settings/codex/config.toml", False),
+    ("opencode.json", ".agents/settings/opencode/opencode.json", False),
 )
 
 
@@ -33,9 +39,9 @@ def link_is_ready(link: Path, target: Path) -> bool:
         except OSError:
             # 目标缺失、链接成环或不可访问时，现有入口仍然占用该路径。
             pass
-        raise FileExistsError(f"{link.name} 已链接到 {current_target}，预期目标为 {target}。")
+        raise FileExistsError(f"{link} 已链接到 {current_target}，预期目标为 {target}。")
 
-    raise FileExistsError(f"{link.name} 已被现有文件或目录占用。")
+    raise FileExistsError(f"{link} 已被现有文件或目录占用。")
 
 
 def initialize_links(project_root: Path) -> None:
@@ -44,7 +50,8 @@ def initialize_links(project_root: Path) -> None:
     if not agents_directory.is_dir() or agents_directory.is_symlink():
         raise OSError(f"项目需要实际目录 {agents_directory}。")
 
-    for _, target, is_directory in LINKS:
+    links = ENTRY_LINKS + CONFIG_LINKS
+    for _, target, is_directory in links:
         target_path = project_root / target
         target_exists = target_path.is_dir() if is_directory else target_path.is_file()
         if not target_exists:
@@ -52,15 +59,21 @@ def initialize_links(project_root: Path) -> None:
 
     pending = [
         (name, target, is_directory)
-        for name, target, is_directory in LINKS
+        for name, target, is_directory in links
         if not link_is_ready(project_root / name, project_root / target)
     ]
+
+    print(
+        "Claude Code、Gemini CLI 和 Pi 的默认 settings.json 共用同一路径。"
+        "初始化链接到 Claude Code 配置，Gemini CLI 和 Pi 的配置保留备用。"
+    )
 
     created = 0
     for name, target, is_directory in pending:
         link = project_root / name
         try:
-            link.symlink_to(Path(target), target_is_directory=is_directory)
+            relative_target = os.path.relpath(project_root / target, link.parent)
+            link.symlink_to(relative_target, target_is_directory=is_directory)
         except FileExistsError:
             # 另一个初始化进程可能在检查后创建了同一入口。
             if not link_is_ready(link, project_root / target):
@@ -69,7 +82,7 @@ def initialize_links(project_root: Path) -> None:
             created += 1
             print(f"已创建 {name} → {target}")
 
-    print(f"项目软链接已就绪，本次创建 {created} 个，复用 {len(LINKS) - created} 个。")
+    print(f"项目软链接已就绪，本次创建 {created} 个，复用 {len(links) - created} 个。")
 
 
 def main() -> int:

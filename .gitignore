@@ -52,8 +52,6 @@ $RECYCLE.BIN/
 !/.codex/
 /.gemini
 !/.gemini/
-/.github
-!/.github/
 /.pi
 !/.pi/
 /.opencode
@@ -61,6 +59,9 @@ $RECYCLE.BIN/
 /.dsh
 !/.dsh/
 /AGENTS.md
+/.agents/settings.json
+/.agents/config.toml
+/opencode.json
 
 # Agent 的临时 Python 脚本
 /.agents/scripts/tmp/

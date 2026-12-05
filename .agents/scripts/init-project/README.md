@@ -22,12 +22,13 @@
 | `.claude` | Claude Code | `.agents` |
 | `.codex` | Codex | `.agents` |
 | `.gemini` | Gemini CLI | `.agents` |
-| `.github` | GitHub Copilot CLI | `.agents` |
 | `.pi` | Pi | `.agents` |
 | `.opencode` | OpenCode | `.agents` |
 | `.dsh` | DeepSeek Harness | `.agents` |
 | `AGENTS.md` | 支持 `AGENTS.md` 的智能体 | `.agents/AGENTS.md` |
 
-各工具仍按自身文件名和格式发现配置。相对链接随项目移动仍有效。重复运行时会复用正确的链接。普通文件、真实目录、悬空链接或其他目标的链接占用入口时，脚本会在创建前报告冲突并保留现有路径。Windows 需要具备创建文件和目录软链接的权限，例如启用开发者模式。
+目录入口建立后，初始化会把 Claude Code、Codex 和 OpenCode 的配置入口链接到 [`.agents/settings/`](../../settings/)。Copilot CLI 直接读取仓库中由 Git 管理的 [项目配置](../../../.github/copilot/settings.json)。Claude Code、Gemini CLI 和 Pi 的默认 `settings.json` 路径重合，脚本会提示这一点，并将共享入口链接到 Claude Code 配置。Gemini CLI 和 Pi 的配置作为备用。完整路径见[项目目录结构](../../rules/directory-structure.md#项目配置入口)。
+
+相对链接随项目移动仍有效。重复运行时会复用正确的链接。普通文件、真实目录、悬空链接或其他目标的链接占用入口时，脚本会在创建前报告冲突并保留现有路径。Windows 需要具备创建文件和目录软链接的权限，例如启用开发者模式。
 
 环境准备阶段使用根目录中由 Git 忽略的 `.venv-setup.lock/` 防止并发写入。如果进程被强制终止而留下锁，确认没有其他初始化在运行后，可以移除这个空目录。

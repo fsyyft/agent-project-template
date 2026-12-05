@@ -13,7 +13,8 @@ SPDX-License-Identifier: MIT
 | 内容 | 维护位置 |
 | --- | --- |
 | 项目通用指令和查阅索引 | [`.agents/AGENTS.md`](../AGENTS.md)。具体约束放到对应的规则文件，在索引中写明查阅场景。 |
-| Agent 配置、定义和命令 | 在 `.agents/` 的真实路径下维护，文件名和相对位置按使用该配置的工具确定。查阅[各智能体的目录参考](../references/project-structure/)。 |
+| Agent 项目配置 | Copilot CLI 直接使用 [`.github/copilot/settings.json`](../../.github/copilot/settings.json)。其余工具的项目配置在 [`.agents/settings/`](../settings/) 下按工具维护，由初始化脚本按需建立本地入口。 |
+| Agent 定义和命令 | 在 `.agents/` 的真实路径下维护，文件名和相对位置按工具确定。查阅[各智能体的目录参考](../references/project-structure/)。 |
 | 目录、Python 环境、沟通偏好等项目规则 | [`.agents/rules/`](./)，按主题维护。 |
 | 技能及其专用脚本、资料和资源 | 按需建在 `.agents/skills/<技能名>/`，配套内容随技能存放。 |
 | 多个技能共用的脚本、项目初始化脚本 | 放在 `.agents/scripts/`。执行 Python 时遵循 [Python 环境规则](python-environment.md)。 |
@@ -34,14 +35,22 @@ agent-project-template/
 │   │   ├── directory-structure.md
 │   │   ├── python-environment.md
 │   │   └── user-preferences.md
-│   └── scripts/
-│       └── init-project/
-│           ├── README.md               # 初始化用法与链接映射
-│           ├── init-macos.sh           # macOS 入口
-│           ├── init-linux.sh           # Linux 入口
-│           ├── init-unix.sh            # macOS 和 Linux 共用的环境引导
-│           ├── init-windows.ps1        # Windows PowerShell 入口
-│           └── initialize.py          # 三平台共用的软链接实现
+│   ├── scripts/
+│   │   └── init-project/
+│   │       ├── README.md               # 初始化用法与链接映射
+│   │       ├── init-macos.sh           # macOS 入口
+│   │       ├── init-linux.sh           # Linux 入口
+│   │       ├── init-unix.sh            # macOS 和 Linux 共用的环境引导
+│   │       ├── init-windows.ps1        # Windows PowerShell 入口
+│   │       └── initialize.py          # 三平台共用的软链接实现
+│   └── settings/
+│       ├── claude/settings.json
+│       ├── codex/config.toml
+│       ├── gemini/settings.json       # 备用
+│       ├── opencode/opencode.json
+│       └── pi/settings.json           # 备用
+├── .github/
+│   └── copilot/settings.json           # Copilot CLI 项目配置
 ├── .editorconfig                       # 编码、缩进和换行规则
 ├── .env.example                        # 本地环境变量模板
 ├── .gitattributes                      # Git LFS 文件类型规则
@@ -52,16 +61,28 @@ agent-project-template/
 
 ## 本地初始化入口和产物
 
-新检出后，按[项目初始化说明](../scripts/init-project/README.md)运行对应平台的入口。入口准备或复用根目录的 `.venv/`，再直接运行 [initialize.py](../scripts/init-project/initialize.py) 建立本地相对软链接。
+新检出后，按[项目初始化说明](../scripts/init-project/README.md)运行对应平台的入口。入口准备或复用根目录的 `.venv/`，再直接运行 [initialize.py](../scripts/init-project/initialize.py)。脚本先建立工具目录和共享指令入口，再建立项目配置入口。所有软链接均使用相对目标。
 
 | 根目录入口或本地路径 | 目标或用途 |
 | --- | --- |
-| `.claude`、`.codex`、`.gemini`、`.github`、`.pi`、`.opencode`、`.dsh` | 目录软链接，统一指向 `.agents/`。 |
+| `.claude`、`.codex`、`.gemini`、`.pi`、`.opencode`、`.dsh` | 目录软链接，统一指向 `.agents/`。 |
 | `AGENTS.md` | 文件软链接，指向 `.agents/AGENTS.md`。 |
 | `.venv/`、`.venv-setup.lock/` | 项目 Python 虚拟环境及其准备阶段使用的锁。 |
 | `.agents/scripts/tmp/{yyMMdd-pid}/` | 临时编写的 Python 代码先落盘到这里。已有脚本由项目虚拟环境中的 Python 直接运行。 |
 | `.env` | 按需由 [`.env.example`](../../.env.example) 复制并填写的本地配置。 |
 
-使用 `.agents/` 的真实路径编辑共享内容。已有正确链接可复用，路径冲突由初始化脚本报告并保留原路径。例如已有真实 `.github/` 的项目，初始化会保留其中的工作流和配置。
+使用 `.agents/` 的真实路径编辑共享内容。已有正确链接可复用，路径冲突由初始化脚本报告并保留原路径。`.github/` 是仓库的真实目录，用于存放 Copilot CLI 配置及 GitHub 工作流。
 
-团队共享的指令、规则、脚本和模板通过 Git 管理。上表的本地入口和产物由 [`.gitignore`](../../.gitignore) 忽略。二进制资源的 Git LFS 匹配规则见 [`.gitattributes`](../../.gitattributes)。
+### 项目配置入口
+
+| 工具读取的位置 | 版本库中的配置源 |
+| --- | --- |
+| `.claude/settings.json` | [Claude Code](../settings/claude/settings.json) |
+| `.codex/config.toml` | [Codex](../settings/codex/config.toml) |
+| `.github/copilot/settings.json` | [Copilot CLI](../../.github/copilot/settings.json)，客户端直接读取此文件。 |
+| 根目录 `opencode.json` | [OpenCode](../settings/opencode/opencode.json) |
+| Gemini CLI 和 Pi 的备用配置 | [Gemini CLI](../settings/gemini/settings.json) · [Pi](../settings/pi/settings.json) |
+
+`.claude/settings.json`、`.gemini/settings.json` 和 `.pi/settings.json` 最终都经过同一个 `.agents/settings.json`。初始化会提示冲突，这个入口统一链接到 Claude Code 的原始配置。Gemini CLI 和 Pi 的独立配置保留在各自的子目录，默认入口不会读到这两份备用文件。DSH 的主配置随用户 profile 管理，项目级入口见 [DSH 目录参考](../references/project-structure/dsh.md)。
+
+团队共享的指令、规则、脚本和配置原件通过 Git 管理。生成的软链接和本地产物由 [`.gitignore`](../../.gitignore) 忽略。二进制资源的 Git LFS 匹配规则见 [`.gitattributes`](../../.gitattributes)。
